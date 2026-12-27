@@ -68,7 +68,7 @@ export function GoodCompany() {
         <div className="gc-voice gc-reveal">
           <div className="gc-port"><ImageSlot src="/photos/portrait-snehee-gc.webp" alt="Snehee, founder of Gallivant" placeholder="Snehee" style={{ objectPosition: '48% 50%' }} /></div>
           <div>
-            <p className="gc-quote">&ldquo;Beth broke down complex brand and marketing language into simple, compelling stories. I knew my brand deeply, but she helped me tell it &mdash; clearly, confidently, and in a way that actually landed with the right audience.&rdquo;</p>
+            <p className="gc-quote">&ldquo;Beth broke down complex brand and marketing language into simple, compelling stories. I knew my brand deeply, but she helped me tell it, clearly, confidently, and in a way that actually landed with the right audience.&rdquo;</p>
             <div className="gc-attr">Snehee Chaplot &middot; Founder, Gallivant Ice Cream</div>
           </div>
         </div>

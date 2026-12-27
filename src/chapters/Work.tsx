@@ -61,7 +61,7 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
     {
       n: '01', title: 'Creative Strategy', verb: 'Create What’s Next', accent: 'Imagine.',
       forWhom: 'For founders ready to see their brand differently.',
-      body: 'We begin by finding what makes a brand distinctive, then explore where it can grow \u2014 through positioning, storytelling, brand collaborations, and the unconventional channels and unexpected opportunities where its differences will matter most.',
+      body: 'We begin by finding what makes a brand distinctive, then explore where it can grow through positioning, storytelling, brand collaborations, and the unconventional channels and unexpected opportunities where its differences will matter most.',
       message: 'We turn possibility into creative strategy.',
       img: '/photos/photo-atelier.webp', imgAlt: 'A sunlit Georgian townhouse worktable set for a creative strategy session: moodboard prints, colour studies, and minimalist consumer-packaging concepts, with mauve velvet chairs, navy cabinetry, and a marble fireplace',
     },

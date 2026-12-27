@@ -67,7 +67,7 @@ function BookButton({ label, sub }: { label: string; sub?: string }) {
   }
   return (
     <div style={{ margin: 'clamp(26px,4.2vh,44px) auto 0' }}>
-      <El as="button" onClick={openBooking} aria-label={`${label} — opens the Calendly scheduling page in a new tab`} style={navyCta} hover={{ background: palette.navyDeep }}>{label}</El>
+      <El as="button" onClick={openBooking} aria-label={`${label}, opens the Calendly scheduling page in a new tab`} style={navyCta} hover={{ background: palette.navyDeep }}>{label}</El>
       {sub && <p style={{ ...fine, margin: 'clamp(16px,2.4vh,22px) auto 0' }}>{sub}</p>}
     </div>
   )
