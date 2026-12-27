@@ -14,6 +14,7 @@ import { LivingHouse } from './components/LivingHouse'
 import { Community } from './components/Community'
 import { BelieveInTheYes } from './components/BelieveInTheYes'
 import { Closing } from './components/Closing'
+import { Invitation } from './components/Invitation'
 
 // chapters
 import { BlueprintChapter } from './chapters/Blueprint'
@@ -904,9 +905,13 @@ export class App extends React.Component<Record<string, never>, State> {
             remains reachable through the House Directory (see HouseIndex). */}
         {SHOW_FOUNDER_WALL && this.renderFounderWall()}
 
-        {/* The closing — an open limestone arch onto the courtyard: the final
-            invitation, and the single home of "the house is always open." */}
-        <Closing ctx={this.ctx} />
+        {/* The final founder-to-founder invitation — the single closing call to
+            action, immediately after Believe in the Yes (the emotional
+            crescendo, which carries no competing CTA). The archway "house is
+            always open" Closing panel is preserved in the codebase (Closing.tsx)
+            and can be reinstated; it is not in the flow so the ivory invitation
+            is the last prominent moment. */}
+        <Invitation ctx={this.ctx} />
 
         <Footer ctx={this.ctx} />
       </div>

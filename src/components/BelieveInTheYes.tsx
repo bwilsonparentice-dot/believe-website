@@ -86,8 +86,8 @@ export function BelieveInTheYes({ ctx }: { ctx: Ctx }) {
           <div aria-hidden="true" className="bity__tick" />
           <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(32px,5vw,64px)', lineHeight: 1.1, letterSpacing: '-0.01em', color: palette.navy, maxWidth: '24ch', margin: '0 auto', ...balance }}>What would you do next if a yes were possible?</p>
         </div>
-
-        <El as="button" onClick={ctx.openConversation} style={{ ...ghost, display: 'inline-block', marginTop: 'clamp(32px,5vh,52px)' }} hover={{ color: palette.ink, borderColor: 'rgba(43,39,35,0.8)' }}>Explore your next move with Beth &rarr;</El>
+        {/* No call to action here: Believe in the Yes is the reflective, emotional
+            moment that leads into the single closing invitation below. */}
       </div>
     </section>
   )

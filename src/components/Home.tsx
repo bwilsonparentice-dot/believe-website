@@ -9,23 +9,35 @@ import { palette } from '../lib/palette'
 const serif = "'Cormorant Garamond',serif"
 const sans = "'Jost',sans-serif"
 const balance = { textWrap: 'balance' as CSSProperties['textWrap'] }
+const pretty = { textWrap: 'pretty' as CSSProperties['textWrap'] }
+
+// ── 2027 Strategic Evolution ────────────────────────────────────────────────
+// This homepage evolves Believe Studio from creative-strategy consulting toward
+// a creative growth and collaboration studio: the signature positioning (Where
+// your brand belongs · Who your brand belongs beside · What's possible together)
+// now shapes the journey, built entirely in the established House grammar.
+//
+// The four potential signature experiences are saved as unpublished working
+// concepts (src/components/DraftOfferings.tsx) and are intentionally NOT
+// rendered on the public site until their structure and demand are validated.
+// A subtle One Leaf at a Time reference stays on the homepage below.
 
 const eyebrow: CSSProperties = {
   fontFamily: sans, fontWeight: 400, fontSize: 11, letterSpacing: '0.36em',
-  textTransform: 'uppercase', color: 'rgba(122,94,52,0.72)',
+  textTransform: 'uppercase', color: 'rgba(122,94,52,0.74)',
 }
 const body: CSSProperties = {
-  fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.1vw,26px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.74)', ...balance,
+  fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.1vw,26px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.78)', ...balance,
 }
 // a quiet underlined door, reused from the House grammar
 const ghost: CSSProperties = {
   fontFamily: sans, fontWeight: 400, fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase',
-  color: 'rgba(43,39,35,0.82)', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(122,94,52,0.55)',
+  color: 'rgba(43,39,35,0.84)', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(122,94,52,0.55)',
   padding: '0 0 7px', cursor: 'pointer',
 }
-// The one teal wayfinding link (Explore the House): deep muted teal text and
-// underline; hover/focus deepen it (hover below, keyboard focus ring in
-// index.css at .home-cta-teal:focus-visible). Other ghost links stay as-is.
+// The one teal wayfinding link treatment: deep muted teal text and underline;
+// hover/focus deepen it (hover below, keyboard focus ring in index.css at
+// .home-cta-teal:focus-visible). Other ghost links stay as-is.
 const ghostTeal: CSSProperties = { ...ghost, color: palette.teal, borderBottom: '1px solid rgba(21,106,102,0.55)' }
 const navyCta: CSSProperties = {
   fontFamily: sans, fontWeight: 500, fontSize: 12, letterSpacing: '0.26em', textTransform: 'uppercase',
@@ -41,32 +53,12 @@ function Section({ children, style, className }: { children: React.ReactNode; st
   )
 }
 
-/** The Creativity · Commerce · Connection mark — compact, legible, static. */
-function Venn() {
-  return (
-    <svg viewBox="0 0 320 272" role="img" aria-label="Three overlapping circles, Creativity, Commerce and Connection, meeting at Believe" style={{ display: 'block', width: '100%', height: 'auto', maxWidth: 360, margin: '0 auto' }}>
-      <g fillOpacity={0.15} strokeWidth={1.6}>
-        <circle cx="126" cy="110" r="84" fill={palette.olive} stroke={palette.olive} />
-        <circle cx="194" cy="110" r="84" fill={palette.gold} stroke={palette.gold} />
-        <circle cx="160" cy="172" r="84" fill={palette.navy} stroke={palette.navy} />
-      </g>
-      <text x="90" y="84" textAnchor="middle" fontFamily={sans} fontSize="13" fill={palette.ink}>Creativity</text>
-      <text x="230" y="84" textAnchor="middle" fontFamily={sans} fontSize="13" fill={palette.ink}>Commerce</text>
-      <text x="160" y="210" textAnchor="middle" fontFamily={sans} fontSize="13" fill={palette.ink}>Connection</text>
-      <text x="160" y="138" textAnchor="middle" fontFamily={serif} fontStyle="italic" fontSize="18" fill={palette.ink}>Believe</text>
-    </svg>
-  )
-}
-
 // Every face is the same size here (no lead emphasis): an elongated capsule with
 // a delicate offset brass outline, matching the People page so the two read as
-// one family. No starburst on the homepage.
+// one family.
 function TeamFace({ m, ctx, variant = 'default' }: { m: typeof CORE_TEAM[number]; ctx: Ctx; variant?: 'default' | 'index' }) {
   const anchor = m.name ? m.name.split(' ')[0].toLowerCase() : ''
-  // each face is a door into the People page, landing on that person's section
   const open = anchor ? ctx.openPeopleAt(anchor) : ctx.openPeople
-  // the contributor-index variant is a touch smaller and quieter, so the team
-  // reads as a typeset index rather than the dominant feature of the moment
   const isIndex = variant === 'index'
   const width = isIndex ? 'clamp(92px,9.6vw,114px)' : 'clamp(108px,11.8vw,130px)'
   return (
@@ -83,154 +75,174 @@ function TeamFace({ m, ctx, variant = 'default' }: { m: typeof CORE_TEAM[number]
   )
 }
 
-/**
- * The Believe Studio homepage — a clear, scrollable introduction, experienced
- * inside the house. The visitor understands what the studio is and how we work
- * with founders before being invited to explore the rooms below. The approved
- * hero, the Creativity · Commerce · Connection framework, our point of
- * view, and Build belonging all live here; the cinematic rooms follow.
- */
-// A/B toggle for the editorial pull quote between the People moment and Good
-// Company. true = Version B (with pull quote); false = Version A (testimonials only).
-const SHOW_PEOPLE_QUOTE = false
+// The three strategic pillars, each headed by one of the signature statements.
+const PILLARS = [
+  {
+    statement: 'Where your brand belongs.',
+    label: 'Unexpected Channels & Brand Discovery',
+    body: 'The most interesting opportunities for your brand may exist outside the places you\u2019re already looking. We explore where your products, stories and differences can create the greatest impact \u2014 from specialty retail and hospitality to cultural experiences, workplace environments, travel and unexpected moments of discovery.',
+  },
+  {
+    statement: 'Who your brand belongs beside.',
+    label: 'Brand Collaborations & Strategic Partnerships',
+    body: 'Extraordinary opportunities can emerge when complementary brands come together. We identify possibilities between founders, brands, communities and experiences that share an audience, a philosophy or a sense of purpose. Together, we explore what could be created that neither brand could achieve alone.',
+  },
+  {
+    statement: 'What\u2019s possible together.',
+    label: 'Creative Growth & Innovation',
+    body: 'Sometimes what a founder needs most is a fresh perspective. We help founders explore unconventional ideas, develop meaningful experiences, imagine new products and uncover growth opportunities that traditional approaches might overlook. Our work begins with curiosity and moves forward with strategy, creativity and commercial intelligence.',
+  },
+]
 
+const COLLAB_AREAS = [
+  'Co-created products', 'Limited-edition collections', 'Curated gifting experiences',
+  'Hospitality partnerships', 'Travel experiences', 'Beauty and wellness collaborations',
+  'Food, beverage and lifestyle partnerships', 'Creative and cultural events',
+  'Founder-led experiences', 'Cross-category marketing campaigns',
+]
+
+const CHANNELS = [
+  'Boutique hotels', 'Restaurants and caf\u00e9s', 'Corporate environments', 'Wellness studios',
+  'Private members\u2019 clubs', 'Fashion and lifestyle boutiques', 'Curated events',
+  'Travel and hospitality', 'Cultural institutions', 'Premium gifting', 'Founder communities',
+  'Unexpected retail environments',
+]
+
+/**
+ * The Believe Studio homepage — a clear, scrollable introduction experienced
+ * inside the house. After the welcome, the visitor meets the evolving
+ * positioning, the methodology, our approach to collaborations and
+ * unconventional growth, Beth's founder story, and an invitation to a
+ * founder-to-founder conversation.
+ */
 export function Home({ ctx }: { ctx: Ctx }) {
   return (
     <div className="home" style={{ position: 'relative', background: 'linear-gradient(176deg,#f1e9d8 0%,#efe6d3 50%,#e9dfc9 100%)', color: palette.ink }}>
 
-      {/* ── The welcome — the first words a visitor meets as the house opens.
-          Permanent, accessible page content (no modal, nothing to dismiss); it
-          fades in once as the page appears and shows immediately for
-          reduced-motion visitors. Not a heading, so the hero keeps the only
-          H1. ── */}
+      {/* ── The welcome — the first words a visitor meets as the house opens. ── */}
       <div className="home-welcome">
         <p className="home-welcome__hello">Welcome.</p>
         <p className="home-welcome__sub">We&rsquo;ve been waiting for you.</p>
       </div>
 
-      {/* ── Moment 1 · Hero — simple and emotionally compelling. The eyebrow
-          carries the category clarity; the headline carries the feeling. The
-          standalone arch was removed now the new logo anchors the header; the
-          opening reads as one compact composition flowing from the welcome. ── */}
+      {/* ── Hero · the signature positioning ── */}
       <Section className="home-hero" style={{ paddingTop: 'clamp(18px,3vh,34px)' }}>
-        <div style={eyebrow}>Believe Studio &middot; Creative Strategy &amp; Advisory for Consumer Brands</div>
+        <div style={eyebrow}>Believe Studio &middot; A House for Founders</div>
         <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(16px,2.1vw,22px)', color: palette.gold, margin: 'clamp(14px,2.2vh,22px) 0 0' }}>For those who see what could be.</p>
-        <h1 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(32px,5.5vw,64px)', lineHeight: 1.05, color: palette.ink, margin: '0.3em auto 0', maxWidth: '17ch', ...balance }}>You&rsquo;ve built the brand. But what could it become?</h1>
-        <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(18px,2.4vw,27px)', lineHeight: 1.45, color: 'rgba(43,39,35,0.72)', margin: '0.85em auto 0', maxWidth: '38ch', ...balance }}>You&rsquo;ve made the decisions, taken the risks, opened the doors, and carried the responsibility of building something from nothing.</p>
+        <h1 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(34px,6vw,72px)', lineHeight: 1.04, color: palette.ink, margin: '0.3em auto 0', maxWidth: '16ch', ...balance }}>Your brand doesn&rsquo;t belong everywhere.</h1>
+        <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(20px,2.8vw,30px)', color: palette.gold, margin: '0.5em auto 0', ...balance }}>And that&rsquo;s a beautiful thing.</p>
+        <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(18px,2.3vw,26px)', lineHeight: 1.45, color: 'rgba(43,39,35,0.76)', margin: '1em auto 0', maxWidth: '36ch', ...balance }}>It belongs in the places &mdash; and alongside the brands &mdash; where its differences will really matter.</p>
+        <p style={{ ...body, fontWeight: 300, fontSize: 'clamp(17px,1.9vw,22px)', maxWidth: '44ch', margin: 'clamp(18px,2.6vh,28px) auto 0', ...pretty }}>At Believe Studio, we help founders discover unexpected opportunities for growth through creative strategy, meaningful collaborations and unconventional channels.</p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '18px 26px', margin: 'clamp(28px,4.2vh,46px) auto 0' }}>
-          <El as="button" onClick={ctx.openConversation} style={navyCta} hover={{ background: palette.navyDeep }}>Start a Conversation</El>
+          <El as="button" onClick={ctx.openConversation} style={navyCta} hover={{ background: palette.navyDeep }}>Let&rsquo;s explore what&rsquo;s possible</El>
           <El as="button" className="home-cta-teal" onClick={ctx.openDirectory} style={ghostTeal} hover={{ color: palette.tealDeep, borderColor: 'rgba(16,79,75,0.95)' }}>Explore the House &rarr;</El>
         </div>
       </Section>
 
-      {/* ── Moment 2 · The shift in perspective, then how we help. The passage
-          unfolds here: the turn is carried by type and whitespace, with one
-          faint brass hairline as its only accent. The three value cards then
-          follow so the founder sees, plainly, what Believe does. ── */}
-      <Section className="home-perspective" style={{ paddingBottom: 'clamp(52px,9vh,112px)' }}>
-        <p style={{ ...body, maxWidth: '42ch', margin: '0 auto' }}>But sometimes the next opportunity isn&rsquo;t another retailer, another campaign, or another item on your to-do list.</p>
-
-        {/* second, restrained teal touch: this fine divider (a proposal to show
-            the accent on one existing detail) — easy to revert to gold */}
-        <div aria-hidden="true" style={{ width: 58, height: 2, background: palette.teal, borderRadius: 1, margin: 'clamp(44px,7.5vh,84px) auto clamp(30px,5vh,52px)' }} />
-        <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(30px,4.6vw,56px)', lineHeight: 1.08, color: palette.navy, margin: '0 auto', maxWidth: '18ch', ...balance }}>Sometimes it begins with a different conversation.</p>
-        <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2.1vw,25px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.74)', margin: 'clamp(30px,5vh,52px) auto 0', maxWidth: '36ch', ...balance }}>One that challenges assumptions, opens new perspectives, and changes what happens next.</p>
-        <El as="button" onClick={ctx.openConversation} style={{ ...ghost, marginTop: 'clamp(30px,5vh,48px)' }} hover={{ color: palette.ink, borderColor: 'rgba(43,39,35,0.8)' }}>Start a Conversation &rarr;</El>
-
-        {/* a quiet architectural rule into the concrete "how we help" */}
-        <div aria-hidden="true" style={{ width: 'min(300px,54%)', height: 1, background: 'linear-gradient(90deg, transparent, rgba(122,94,52,0.32) 24%, rgba(122,94,52,0.32) 76%, transparent)', margin: 'clamp(66px,11vh,128px) auto clamp(40px,6.5vh,64px)' }} />
-        {/* How we help, as an editorial index: each offering is a title set
-            large to the left in dialogue with its description to the right,
-            like a contents spread. Hairline ledger rules appear only between
-            entries, so the section reads structured but never segmented. */}
-        <div className="home-help">
-          <div style={eyebrow}>How we help</div>
-          <div className="home-help__list">
-            {[
-              { t: 'Create what’s next', d: 'Discover what makes your brand unmistakably itself, then bring it to life through creative strategy, storytelling, and experiences that connect with people.' },
-              { t: 'Grow in every direction', d: 'Omnichannel demand, strategic partnerships, and the community that turns attention into belonging.' },
-              { t: 'Think it through together', d: 'A trusted partner for the decisions that shape what comes next, from the next growth move to the ones only a founder can make.' },
-            ].map((a) => (
-              <div className="home-help__entry" key={a.t}>
-                <h3 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(26px,3.1vw,42px)', lineHeight: 1.03, letterSpacing: '-0.005em', color: palette.ink, margin: 0, maxWidth: '13ch' }}>{a.t}</h3>
-                <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(17px,1.75vw,20px)', lineHeight: 1.62, color: 'rgba(40,33,22,0.86)', margin: 0, maxWidth: '46ch', textWrap: 'pretty' as CSSProperties['textWrap'] }}>{a.d}</p>
-              </div>
-            ))}
-          </div>
-          <El as="button" onClick={ctx.openWork} style={{ ...ghost, marginTop: 'clamp(34px,5vh,52px)' }} hover={{ color: palette.ink, borderColor: 'rgba(43,39,35,0.8)' }}>See all the ways to work &rarr;</El>
-        </div>
-      </Section>
-
-      {/* a single quiet editorial plate — an intimate Georgian townhouse
-          interior, a sense of conversation, curiosity, and possibility — one
-          photographic breath between what we do and our point of view, in the
-          House's restrained contained-plate treatment */}
-      <div style={{ padding: 'clamp(8px,2vh,28px) 8vw clamp(16px,3.5vh,44px)' }}>
-        <figure className="home-pov" style={{ margin: '0 auto', maxWidth: 940 }}>
-          <ImageSlot src={PHOTOS.pov} alt="An intimate Georgian townhouse sitting room: two soft chairs drawn around a round travertine table with an open journal, a brass lamp and collected books, warm light from a tall sash window onto a stone terrace" placeholder="a Georgian townhouse interior, two chairs and warm window light" fit="cover" loading="lazy" style={{ width: '100%', height: '100%', objectPosition: 'center 52%' }} />
-        </figure>
-      </div>
-
-      {/* ── 3 · What makes our approach different — one point of view as a large editorial statement ── */}
-      <Section style={{ paddingBottom: 'clamp(44px,7.5vh,96px)' }}>
+      {/* ── The philosophy · demand before distribution (foundational) ── */}
+      <Section className="home-perspective" style={{ paddingTop: 'clamp(40px,7vh,96px)', paddingBottom: 'clamp(44px,8vh,104px)' }}>
         <div style={{ ...eyebrow, color: palette.teal }}>Our point of view</div>
-        {/* a quiet editorial lead-in, then the point of view as a large but
-            calm serif statement — sized for a longer line so it breathes as a
-            philosophy rather than a slogan; the support names the substance */}
         <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(17px,1.9vw,22px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.74)', margin: 'clamp(22px,3.2vh,34px) auto 0', maxWidth: '34ch', ...balance }}>Every remarkable brand begins as something only its founder can imagine.</p>
-        <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(40px,6.6vw,78px)', lineHeight: 1.05, letterSpacing: '-0.01em', color: palette.navy, margin: 'clamp(30px,4.6vh,52px) auto 0', maxWidth: '15ch', ...balance }}>A new way of seeing what&rsquo;s possible.</p>
-        <p style={{ ...body, maxWidth: '44ch', margin: 'clamp(30px,4.4vh,48px) auto 0' }}>We connect ideas, people, and opportunities in unexpected ways, bringing entrepreneurial experience and commercial judgment to what comes next.</p>
-        {/* a quiet wayfinding link into the fuller point of view — the "Demand
-            before distribution" manifesto and the consumer-behaviour method on
-            the Studio page. Same deep-teal text-link treatment as "Explore the
-            House" (hover + keyboard focus via .home-cta-teal in index.css). */}
+        <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(40px,6.6vw,78px)', lineHeight: 1.04, letterSpacing: '-0.01em', color: palette.navy, margin: 'clamp(28px,4.4vh,50px) auto 0', maxWidth: '14ch', ...balance }}>Demand before distribution.</p>
+        <p style={{ ...body, maxWidth: '40ch', margin: 'clamp(26px,4vh,44px) auto 0' }}>Find the places where your brand&rsquo;s differences will really matter.</p>
         <El as="button" className="home-cta-teal" onClick={ctx.openStudioPageAt('demand-before-distribution')} style={{ ...ghostTeal, marginTop: 'clamp(30px,5vh,48px)' }} hover={{ color: palette.tealDeep, borderColor: 'rgba(16,79,75,0.95)' }}>Explore our approach &rarr;</El>
       </Section>
 
-      {/* ── Build in Public — a compact editorial moment, not a service card or
-          banner. It leads with the storytelling philosophy and opens a quiet
-          teal door to the dedicated Build in Public page. Placed inside the
-          approach-to-founder-growth flow, well clear of BITY near the closing,
-          so the two frameworks never read as an acronym pair. ── */}
-      <Section style={{ paddingTop: 'clamp(96px,16vh,208px)', paddingBottom: 'clamp(48px,8.5vh,112px)' }}>
-        <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(28px,4.4vw,56px)', lineHeight: 1.1, color: palette.navy, margin: '0 auto', maxWidth: '18ch', ...balance }}>The founder sees a task. We see a <span style={{ color: palette.teal, fontStyle: 'italic' }}>story</span>.</p>
-        <p style={{ ...body, maxWidth: '42ch', margin: 'clamp(26px,4vh,42px) auto 0' }}>Some of the most meaningful moments in building a brand happen long before a product reaches the shelf. We help founders find approachable, authentic ways to bring people into the journey.</p>
-        <El as="button" className="home-cta-teal" onClick={ctx.openBuildInPublic} style={{ ...ghostTeal, marginTop: 'clamp(28px,4.6vh,46px)' }} hover={{ color: palette.tealDeep, borderColor: 'rgba(16,79,75,0.95)' }}>Build in Public &rarr;</El>
+      {/* ── The methodology · three pillars, each headed by a signature statement ── */}
+      <Section style={{ paddingTop: 'clamp(20px,4vh,56px)', paddingBottom: 'clamp(40px,7vh,96px)' }}>
+        <div style={eyebrow}>How we think</div>
+        <div className="home-pillars">
+          {PILLARS.map((p, i) => (
+            <div className="home-pillar" key={p.statement}>
+              <div aria-hidden="true" className="home-pillar__no" style={{ fontFamily: sans, fontSize: 11, letterSpacing: '0.3em', color: 'rgba(122,94,52,0.6)' }}>{String(i + 1).padStart(2, '0')}</div>
+              <h3 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(26px,2.9vw,38px)', lineHeight: 1.08, color: palette.navy, margin: 'clamp(12px,1.8vh,18px) 0 0', maxWidth: '14ch' }}>{p.statement}</h3>
+              <div style={{ ...eyebrow, fontSize: 10, letterSpacing: '0.24em', color: 'rgba(122,94,52,0.82)', margin: 'clamp(14px,2vh,18px) 0 0' }}>{p.label}</div>
+              <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(16px,1.65vw,19px)', lineHeight: 1.6, color: 'rgba(43,39,35,0.8)', margin: 'clamp(12px,1.6vh,16px) 0 0', ...pretty }}>{p.body}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
-      {/* ── 4 · The people & experience — the human difference, personal and credible ── */}
+      {/* a quiet photographic breath before the collaborations chapter */}
+      <div style={{ padding: 'clamp(8px,2vh,28px) 8vw clamp(16px,3.5vh,44px)' }}>
+        <figure className="home-pov" style={{ margin: '0 auto', maxWidth: 940 }}>
+          <ImageSlot src={PHOTOS.conversation} alt="An intimate interior set for conversation: two chairs drawn close, warm light, the sense of an idea taking shape" placeholder="an intimate interior, two chairs set for conversation" fit="cover" loading="lazy" style={{ width: '100%', height: '100%', objectPosition: 'center 52%' }} />
+        </figure>
+      </div>
+
+      {/* ── Brand collaborations ── */}
+      <Section style={{ paddingTop: 'clamp(40px,7vh,96px)', paddingBottom: 'clamp(40px,7vh,96px)' }}>
+        <div style={eyebrow}>Who your brand belongs beside</div>
+        <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(30px,4.8vw,60px)', lineHeight: 1.06, color: palette.navy, margin: 'clamp(18px,2.6vh,30px) auto 0', maxWidth: '18ch', ...balance }}>Beautiful things happen when the right brands come together.</h2>
+        <p style={{ ...body, maxWidth: '44ch', margin: 'clamp(26px,4vh,42px) auto 0', ...pretty }}>The next chapter of your brand may begin with an unexpected introduction. We explore creative collaborations between complementary brands, founders, industries and experiences &mdash; bringing together shared audiences, different perspectives and new possibilities.</p>
+
+        <div style={{ ...eyebrow, margin: 'clamp(40px,6vh,68px) auto clamp(4px,1vh,10px)' }}>Possible areas of collaboration</div>
+        <ul className="home-list">
+          {COLLAB_AREAS.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+
+        {/* Illustrative possibilities — evocative, clearly hypothetical, never
+            presented as existing Believe Studio partnerships. */}
+        <div style={{ maxWidth: 760, margin: 'clamp(40px,6vh,68px) auto 0' }}>
+          <div style={{ ...eyebrow, color: 'rgba(122,94,52,0.7)' }}>Illustrative possibilities</div>
+          <div className="home-imagine">
+            {[
+              'A craft beverage served as the signature welcome drink at a boutique hotel.',
+              'A skincare-inspired drink discovered through a beauty experience.',
+              'An artisan food brand introduced at an intimate fashion evening.',
+              'A meaningful product woven into a premium travel journey.',
+            ].map((t) => (
+              <p key={t} style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(17px,1.9vw,22px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.72)', margin: 'clamp(10px,1.6vh,14px) auto 0', maxWidth: '40ch', ...balance }}>{t}</p>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* ── Beyond the shelf · unconventional channels ── */}
+      <Section style={{ paddingTop: 'clamp(40px,7vh,96px)', paddingBottom: 'clamp(40px,7vh,96px)' }}>
+        <div style={{ ...eyebrow, color: palette.teal }}>Where your brand belongs</div>
+        <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(40px,6.6vw,80px)', lineHeight: 1.03, letterSpacing: '-0.01em', color: palette.navy, margin: 'clamp(16px,2.4vh,28px) auto 0', maxWidth: '12ch', ...balance }}>Beyond the shelf.</h2>
+        <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.3vw,28px)', lineHeight: 1.4, color: palette.gold, margin: 'clamp(22px,3.4vh,36px) auto 0', maxWidth: '26ch', ...balance }}>Distribution begins with a place. Demand begins with a person.</p>
+        <p style={{ ...body, maxWidth: '44ch', margin: 'clamp(24px,3.6vh,40px) auto 0', ...pretty }}>We look beyond conventional retail to discover the environments, experiences and moments where your brand can become genuinely relevant to the right people.</p>
+
+        <ul className="home-list">
+          {CHANNELS.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+
+        <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(22px,3vw,34px)', lineHeight: 1.22, color: palette.navy, margin: 'clamp(40px,6vh,64px) auto 0', maxWidth: '22ch', ...balance }}>Our objective is not simply to put products in more places. It is to find the places where they belong.</p>
+        <p style={{ fontFamily: sans, fontWeight: 400, fontSize: 12, letterSpacing: '0.04em', color: 'rgba(43,39,35,0.6)', margin: 'clamp(20px,3vh,30px) auto 0', maxWidth: '40ch', lineHeight: 1.7 }}>Our retail intelligence remains at the heart of this work &mdash; a valuable part of a broader methodology, not the whole of it.</p>
+      </Section>
+
+      {/* ── For women who see things differently ── */}
+      <Section style={{ paddingTop: 'clamp(44px,8vh,112px)', paddingBottom: 'clamp(44px,8vh,112px)' }}>
+        <div style={eyebrow}>Our evolving focus</div>
+        <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(32px,5.2vw,64px)', lineHeight: 1.05, color: palette.navy, margin: 'clamp(18px,2.6vh,30px) auto 0', maxWidth: '16ch', ...balance }}>For women who see things differently.</h2>
+        <p style={{ ...body, maxWidth: '46ch', margin: 'clamp(28px,4.2vh,46px) auto 0', ...pretty }}>We have a particular passion for working with women who are creating brands, challenging conventions and imagining something that doesn&rsquo;t yet exist. We understand that building a business requires more than a great idea. It requires courage, clarity, meaningful relationships and the ability to see possibilities beyond the obvious.</p>
+        <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(19px,2.3vw,27px)', lineHeight: 1.45, color: 'rgba(43,39,35,0.76)', margin: 'clamp(28px,4vh,44px) auto 0', maxWidth: '34ch', ...balance }}>Believe Studio is a house for founders who believe there is more to their brand&rsquo;s story.</p>
+      </Section>
+
+      {/* ── The founder · Beth's story, the team, the brands in our orbit ── */}
       <Section style={{ paddingBottom: 'clamp(56px,10vh,122px)' }}>
-        {/* The dramatic editorial moment of the People section: an oversized,
-            asymmetric question set to the left with open whitespace to its
-            right, the italic second line stepping in, echoing the reference
-            spreads. It stands entirely on its own, no eyebrow and no supporting
-            copy; the founder story and portraits below are its answer. */}
-        {/* widened container: this moment breaks out of the Section's 8vw padded
-            column (which narrows to ~810px on wide screens) so the oversized
-            question keeps full scale and "Who's helping you see" stays on one
-            line, with the italic second line beneath. Centered on the viewport,
-            never wider than the viewport minus a safe gutter. */}
         <div style={{ textAlign: 'left', width: 'min(1120px, calc(100vw - clamp(32px,6vw,110px)))', marginLeft: '50%', transform: 'translateX(-50%)' }}>
           <div aria-hidden="true" style={{ width: 56, height: 1, background: 'rgba(122,94,52,0.55)', margin: '0 0 clamp(26px,4.4vh,46px)' }} />
-          <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(34px,9vw,112px)', lineHeight: 0.97, letterSpacing: '-0.02em', color: palette.navy, margin: 0 }}>Who&rsquo;s helping you see<span style={{ display: 'block', fontStyle: 'italic', fontWeight: 400, paddingLeft: '0.14em' }}>the bigger picture?</span></h2>
-
-          {/* founder story as a contributor feature: the credibility set left,
-              the founder statement offset to the right in dialogue, the two
-              held apart by negative space rather than a rule */}
-          <div className="home-people__band">
-            <div>
-              <div style={{ ...eyebrow, margin: '0 0 clamp(16px,2.4vh,24px)' }}>Built from experience</div>
-              <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.05vw,24px)', lineHeight: 1.56, color: 'rgba(43,39,35,0.76)', maxWidth: '40ch', margin: 0, textWrap: 'pretty' as CSSProperties['textWrap'] }}>Believe Studio is led by Beth Wilson-Parentice, who built Sipp from her kitchen into a national brand on shelves at Target, Whole Foods, and Starbucks.</p>
-            </div>
-            <div className="home-people__stmt">
-              <div aria-hidden="true" className="home-people__stmt-rule" />
-              <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(23px,3vw,36px)', lineHeight: 1.3, color: palette.navy, margin: 0, maxWidth: '12.5em', marginLeft: 'auto', ...balance }}>She has sat in the founder&rsquo;s chair, and built the partner she wished she&rsquo;d had.</p>
+          <div style={eyebrow}>A letter from our founder</div>
+          <div className="home-letter" style={{ marginTop: 'clamp(22px,3.4vh,34px)' }}>
+            <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(30px,5vw,58px)', lineHeight: 1.05, letterSpacing: '-0.01em', color: palette.navy, margin: 0, maxWidth: '16ch', ...balance }}>I&rsquo;ve been in your shoes.</p>
+            <div className="home-letter__body" style={{ marginTop: 'clamp(26px,4vh,44px)' }}>
+              {[
+                'As the founder of Sipp, I understand what it means to create something from an idea, bring it into the world and navigate the extraordinary adventure of building a brand.',
+                'Over the years, I\u2019ve discovered that some of the most meaningful opportunities emerge when we look beyond the obvious.',
+                'Believe Studio was created to help founders discover those opportunities \u2014 the unexpected places, relationships and possibilities that can shape an entirely different chapter of their story.',
+                'Because sometimes, all it takes is someone who sees what could be.',
+              ].map((t, i) => (
+                <p key={i} style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.05vw,24px)', lineHeight: 1.56, color: 'rgba(43,39,35,0.8)', margin: i === 0 ? 0 : 'clamp(16px,2.4vh,22px) 0 0', maxWidth: '48ch', ...pretty }}>{t}</p>
+              ))}
+              <p style={{ fontFamily: sans, fontWeight: 400, fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(122,94,52,0.78)', margin: 'clamp(22px,3.4vh,30px) 0 0' }}>&mdash; Beth Wilson-Parentice, Founder</p>
             </div>
           </div>
 
-          {/* one ledger hairline, then the team as a restrained index of five
-              equally sized portraits — present, but no longer the feature */}
+          {/* the team as a restrained index of equally sized portraits */}
           <div aria-hidden="true" className="home-people__rule" />
           <div className="home-people__contrib">
             {CORE_TEAM.map((m, i) => (
@@ -240,22 +252,19 @@ export function Home({ ctx }: { ctx: Ctx }) {
           <El as="button" onClick={ctx.openPeople} style={{ ...ghost, marginTop: 'clamp(40px,6vh,64px)' }} hover={{ color: palette.ink, borderColor: 'rgba(43,39,35,0.8)' }}>Meet the people of Believe Studio &rarr;</El>
         </div>
 
-        {/* An editorial pull quote bridging the people behind Believe Studio to
-            the brands in our orbit. Oversized serif, a single brass hairline, a
-            discreet attribution — no card, no quotation marks. Toggle for the
-            A/B comparison. */}
-        {SHOW_PEOPLE_QUOTE && (
-          <div style={{ textAlign: 'center', maxWidth: 940, margin: '0 auto', padding: 'clamp(82px,14vh,176px) 4vw clamp(10px,2vh,28px)' }}>
-            <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(30px,5vw,62px)', lineHeight: 1.12, letterSpacing: '-0.01em', color: palette.navy, maxWidth: '17ch', margin: '0 auto', ...balance }}>When your team is exceptional, you look exceptional.</p>
-            <div aria-hidden="true" style={{ width: 46, height: 1, background: 'rgba(122,94,52,0.5)', margin: 'clamp(26px,4vh,42px) auto clamp(16px,2.4vh,24px)' }} />
-            <div style={{ fontFamily: sans, fontWeight: 400, fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(122,94,52,0.72)' }}>Snehee Chaplot &middot; Founder, Gallivant</div>
-          </div>
-        )}
-
-        {/* Good Company — the brands in our orbit, with Snehee's and Michelle's
-            voices paired to their brands. Evolves the single testimonial that
-            used to close this moment into one art-directed editorial composition. */}
+        {/* Good Company — the brands in our orbit. */}
         <GoodCompany />
+      </Section>
+
+      {/* ── A subtle One Leaf at a Time reference — the philosophy of possibility
+          that inspires how we work with founders. Kept quiet and natural, with no
+          suggestion of an available program; B. WONDER and One Leaf at a Time
+          keep their independent identity. The emotional crescendo (Believe in the
+          Yes) and the final invitation follow at the App level. ── */}
+      <Section style={{ paddingTop: 'clamp(44px,8vh,110px)', paddingBottom: 'clamp(30px,5.5vh,72px)' }}>
+        <div aria-hidden="true" style={{ width: 54, height: 1, background: 'rgba(122,94,52,0.5)', margin: '0 auto clamp(24px,4vh,40px)' }} />
+        <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(24px,3.4vw,42px)', lineHeight: 1.12, color: palette.navy, margin: '0 auto', maxWidth: '20ch', ...balance }}>Every brand begins with someone&rsquo;s dream.</p>
+        <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(17px,1.9vw,22px)', lineHeight: 1.55, color: 'rgba(43,39,35,0.78)', margin: 'clamp(22px,3.4vh,36px) auto 0', maxWidth: '42ch', ...pretty }}>We help founders look past the next sale and the next shelf to the bigger vision behind it &mdash; a belief in possibility inspired by Beth&rsquo;s One Leaf at a Time practice.</p>
       </Section>
     </div>
   )
