@@ -13,7 +13,7 @@ const balance = { textWrap: 'balance' as React.CSSProperties['textWrap'] }
 
 const label: React.CSSProperties = {
   fontFamily: sans, fontWeight: 400, fontSize: 10, letterSpacing: '0.5em',
-  textTransform: 'uppercase', color: 'rgba(122,94,52,0.6)',
+  textTransform: 'uppercase', color: '#6f5424',
 }
 
 // the single primary action — deep navy on cream: authority and contrast, with
@@ -83,8 +83,8 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
         <ArchMark width={2.2} margin="0 auto 1.5em" />
         <div style={{ ...label, marginBottom: '1.5em' }}>Ways to Work With Believe</div>
         <h2 style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(34px,5.1vw,68px)', lineHeight: 1.06, margin: '0 auto', maxWidth: '18ch', ...balance }}>The best things begin with a conversation.</h2>
-        <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(19px,2.15vw,28px)', lineHeight: 1.55, color: 'rgba(43,39,35,0.74)', maxWidth: '48ch', margin: 'clamp(34px,5.5vh,66px) auto 0', ...balance }}>We begin by getting to know you and the company you&rsquo;ve built, what&rsquo;s happening now, what you&rsquo;re imagining, and what might be possible. Sometimes a conversation surfaces an immediate opportunity. Sometimes it opens an entirely different way of thinking about the business.</p>
-        <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.6, color: 'rgba(122,94,52,0.84)', maxWidth: '42ch', margin: 'clamp(24px,4vh,40px) auto 0', ...balance }}>From there, we explore whether Believe could be the right creative and strategic partner. The first conversation is complimentary, with no obligation.</p>
+        <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(19px,2.15vw,28px)', lineHeight: 1.55, color: 'rgba(43,39,35,0.86)', maxWidth: '48ch', margin: 'clamp(34px,5.5vh,66px) auto 0', ...balance }}>We begin by getting to know you and the company you&rsquo;ve built, what&rsquo;s happening now, what you&rsquo;re imagining, and what might be possible. Sometimes a conversation surfaces an immediate opportunity. Sometimes it opens an entirely different way of thinking about the business.</p>
+        <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.6, color: 'rgba(110,84,44,0.96)', maxWidth: '42ch', margin: 'clamp(24px,4vh,40px) auto 0', ...balance }}>From there, we explore whether Believe could be the right creative and strategic partner. The first conversation is complimentary, with no obligation.</p>
         <El as="button" onClick={talk} style={{ ...cta, marginTop: 'clamp(38px,6.5vh,68px)' }} hover={ctaHover}>Start a Conversation &rarr;</El>
 
         {/* 2 · The three ways to work — photographic spreads, distinct
@@ -101,9 +101,9 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
                   <ImageSlot src={inv.img} alt={inv.imgAlt} placeholder={inv.imgAlt} fit="cover" loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
                 </div>
                 <div className="wtw-copy wtw-reveal-copy">
-                  <div style={{ ...label, color: 'rgba(122,94,52,0.72)', marginBottom: 'var(--wtw-inv-label)' }}>{inv.n}&nbsp;&middot;&nbsp;{inv.title}</div>
+                  <div style={{ ...label, color: '#6f5424', marginBottom: 'var(--wtw-inv-label)' }}>{inv.n}&nbsp;&middot;&nbsp;{inv.title}</div>
                   <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(32px,4.2vw,56px)', lineHeight: 1.03, color: '#2b2723', margin: 0 }}>{inv.verb}</p>
-                  <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(15px,1.6vw,19px)', letterSpacing: '0.01em', lineHeight: 1.2, color: 'rgba(122,94,52,0.62)', margin: '0.5em 0 0' }}>{inv.accent}</p>
+                  <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(15px,1.6vw,19px)', letterSpacing: '0.01em', lineHeight: 1.2, color: '#7a5824', margin: '0.5em 0 0' }}>{inv.accent}</p>
                   <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2.1vw,26px)', lineHeight: 1.5, color: 'rgba(110,84,44,0.95)', maxWidth: '30ch', margin: 'var(--wtw-inv-for) 0 0', ...pretty }}>{inv.forWhom}</p>
                   <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(17px,1.9vw,24px)', lineHeight: 1.68, color: 'rgba(43,38,30,0.9)', margin: 'var(--wtw-inv-body) 0 0', ...pretty }}>{inv.body}</p>
                   <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(21px,2.4vw,30px)', lineHeight: 1.3, color: '#2b2723', maxWidth: '30ch', margin: 'var(--wtw-inv-msg) 0 0', ...balance }}>{inv.message}</p>
@@ -111,6 +111,30 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* 2b · The Art of Collaboration — a distinct signature offering. A
+            three-part creative growth and collaboration methodology (Imagine,
+            Connect, Create) that may be explored individually or together,
+            through the same founder conversation. No pricing shown. */}
+        <ArchLine m="clamp(76px,13vh,152px) auto clamp(44px,7vh,86px)" />
+        <div style={reveal}>
+          <div style={{ ...label, marginBottom: 'clamp(22px,4vh,40px)' }}>A signature offering</div>
+          <h3 style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(30px,4vw,56px)', lineHeight: 1.08, color: '#2b2723', maxWidth: '20ch', margin: '0 auto', ...balance }}>The Art of Collaboration</h3>
+          <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.5, color: 'rgba(110,84,44,0.96)', maxWidth: '36ch', margin: 'clamp(22px,3.6vh,38px) auto 0', ...balance }}>Three ways to create something neither brand could have imagined alone.</p>
+          <div className="wtw-aoc" style={{ marginTop: 'clamp(42px,7vh,78px)' }}>
+            {[
+              { w: 'Imagine.', d: 'Creative exploration that uncovers unexpected collaborations, original concepts and new possibilities for your brand.' },
+              { w: 'Connect.', d: 'Thoughtful partnership development that brings your brand together with the right people, places and opportunities.' },
+              { w: 'Create.', d: 'Creative direction and collaboration development that turn an extraordinary idea into something real.' },
+            ].map((o) => (
+              <div key={o.w}>
+                <h4 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(24px,2.6vw,34px)', lineHeight: 1.04, color: palette.navy, margin: 0 }}>{o.w}</h4>
+                <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(16px,1.8vw,21px)', lineHeight: 1.6, color: 'rgba(43,39,35,0.88)', margin: 'clamp(12px,1.8vh,18px) 0 0', ...pretty }}>{o.d}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(16px,1.8vw,22px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.74)', margin: 'clamp(38px,6vh,62px) auto 0', maxWidth: '40ch', ...balance }}>These offerings may be explored individually or together.</p>
         </div>
 
         {/* 3 · Two further invitations — a founder community and a brand
@@ -121,7 +145,7 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
         <ArchLine m="clamp(76px,13vh,152px) auto clamp(44px,7vh,86px)" />
         <div style={reveal}>
           <div style={{ maxWidth: 620, margin: '0 auto', textAlign: 'left' }}>
-            <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.5, color: 'rgba(122,94,52,0.84)', margin: '0 0 clamp(26px,4.4vh,44px)', textAlign: 'center', ...balance }}>Some things are built through conversation. Others come to life through experience.</p>
+            <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.5, color: 'rgba(110,84,44,0.96)', margin: '0 0 clamp(26px,4.4vh,44px)', textAlign: 'center', ...balance }}>Some things are built through conversation. Others come to life through experience.</p>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               {[
                 { n: 'The Founder’s Room', d: 'A recurring monthly virtual gathering for consumer-brand founders: honest conversation, shared challenges, and the perspective that comes from building in the same world.', go: ctx.openFounderRoom },
@@ -130,9 +154,9 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
                 <El as="button" key={e.n} onClick={e.go} style={{ textAlign: 'left', background: 'none', border: 'none', borderTop: '1px solid rgba(122,94,52,0.2)', padding: 'clamp(20px,3vh,30px) 0', cursor: 'pointer', transition: 'background 300ms ease' }} hover={{ background: 'rgba(122,94,52,0.05)' }}>
                   <span style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1em' }}>
                     <span style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(22px,2.6vw,32px)', lineHeight: 1.05, color: '#2b2723' }}>{e.n}</span>
-                    <span style={{ fontFamily: sans, fontSize: 10, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(122,94,52,0.7)', whiteSpace: 'nowrap' }}>Enter &rarr;</span>
+                    <span style={{ fontFamily: sans, fontSize: 10, letterSpacing: '0.24em', textTransform: 'uppercase', color: '#6f5424', whiteSpace: 'nowrap' }}>Enter &rarr;</span>
                   </span>
-                  <span style={{ display: 'block', fontFamily: serif, fontWeight: 300, fontSize: 'clamp(16px,1.8vw,21px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.72)', marginTop: '0.5em', ...pretty }}>{e.d}</span>
+                  <span style={{ display: 'block', fontFamily: serif, fontWeight: 300, fontSize: 'clamp(16px,1.8vw,21px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.84)', marginTop: '0.5em', ...pretty }}>{e.d}</span>
                 </El>
               ))}
               <div style={{ borderTop: '1px solid rgba(122,94,52,0.2)' }} />
@@ -145,10 +169,10 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
         <div style={reveal}>
           <div style={{ ...label, marginBottom: 'clamp(26px,4.5vh,44px)' }}>Built from the other side of the table</div>
           <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(26px,3.4vw,44px)', lineHeight: 1.16, color: '#2b2723', maxWidth: '20ch', margin: '0 auto', ...balance }}>Believe was built by a founder who has actually built one.</p>
-          <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.05vw,26px)', lineHeight: 1.6, color: 'rgba(43,39,35,0.78)', maxWidth: '46ch', margin: 'clamp(30px,5vh,52px) auto 0', ...pretty }}>Beth grew Sipp from her kitchen into a national brand on shelves at Target, Whole Foods, and Starbucks. Around her, Believe brings a small, experienced team to the founder&rsquo;s side, with specialist expertise added when the work calls for it.</p>
+          <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.05vw,26px)', lineHeight: 1.6, color: 'rgba(43,39,35,0.88)', maxWidth: '46ch', margin: 'clamp(30px,5vh,52px) auto 0', ...pretty }}>Beth grew Sipp from her kitchen into a national brand on shelves at Target, Whole Foods, and Starbucks. Around her, Believe brings a small, experienced team to the founder&rsquo;s side, with specialist expertise added when the work calls for it.</p>
           <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(26px,3.4vw,46px)', lineHeight: 1.24, color: '#2b2723', maxWidth: '18ch', margin: 'clamp(50px,9vh,100px) auto 0', ...balance }}>&ldquo;I built the partner I wish I&rsquo;d had.&rdquo;</p>
-          <div style={{ ...label, fontSize: 10, letterSpacing: '0.4em', color: 'rgba(122,94,52,0.6)', marginTop: '1.5em' }}>Beth</div>
-          <El as="button" onClick={ctx.openPeople} style={{ display: 'inline-block', marginTop: 'clamp(40px,7vh,72px)', fontFamily: sans, fontWeight: 400, fontSize: 11, letterSpacing: '0.34em', textTransform: 'uppercase', color: 'rgba(122,94,52,0.72)', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(122,94,52,0.4)', paddingBottom: 4, cursor: 'pointer', transition: 'color 400ms ease' }} hover={{ color: '#2b2723' }}>Meet the people of Believe Studio &rarr;</El>
+          <div style={{ ...label, fontSize: 10, letterSpacing: '0.4em', color: '#6f5424', marginTop: '1.5em' }}>Beth</div>
+          <El as="button" onClick={ctx.openPeople} style={{ display: 'inline-block', marginTop: 'clamp(40px,7vh,72px)', fontFamily: sans, fontWeight: 400, fontSize: 11, letterSpacing: '0.34em', textTransform: 'uppercase', color: '#6f5424', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(122,94,52,0.4)', paddingBottom: 4, cursor: 'pointer', transition: 'color 400ms ease' }} hover={{ color: '#2b2723' }}>Meet the people of Believe Studio &rarr;</El>
         </div>
 
         {/* 5 · A final invitation */}
@@ -156,8 +180,8 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
         <div style={reveal}>
           <ArchMark width={2} margin="0 auto clamp(24px,4vh,40px)" />
           <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(28px,4vw,54px)', lineHeight: 1.14, color: '#2b2723', maxWidth: '20ch', margin: '0 auto', ...balance }}>What if the next chapter begins with a conversation?</p>
-          <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.05vw,26px)', lineHeight: 1.65, color: 'rgba(43,39,35,0.74)', maxWidth: '40ch', margin: 'clamp(30px,5vh,52px) auto 0', ...pretty }}>Tell us what you&rsquo;re building. What&rsquo;s keeping you up at night. Or the possibility you can&rsquo;t stop thinking about.</p>
-          <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.5, color: 'rgba(122,94,52,0.84)', margin: 'clamp(20px,3.4vh,30px) auto 0' }}>We&rsquo;d love to hear it.</p>
+          <p style={{ fontFamily: serif, fontWeight: 300, fontSize: 'clamp(18px,2.05vw,26px)', lineHeight: 1.65, color: 'rgba(43,39,35,0.86)', maxWidth: '40ch', margin: 'clamp(30px,5vh,52px) auto 0', ...pretty }}>Tell us what you&rsquo;re building. What&rsquo;s keeping you up at night. Or the possibility you can&rsquo;t stop thinking about.</p>
+          <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.5, color: 'rgba(110,84,44,0.96)', margin: 'clamp(20px,3.4vh,30px) auto 0' }}>We&rsquo;d love to hear it.</p>
           <El as="button" onClick={talk} style={{ ...cta, marginTop: 'clamp(38px,6.5vh,72px)' }} hover={ctaHover}>Start a Conversation &rarr;</El>
         </div>
 

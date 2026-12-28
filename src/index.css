@@ -641,6 +641,13 @@ a:hover { color: #b08a4a; }
 .home-imagine { margin-top: clamp(14px,2.2vh,20px); }
 .home-letter__body { max-width: 56ch; }
 
+/* Ways to Work · The Art of Collaboration offering — three typographic columns,
+   left-aligned on desktop, stacked and centered on mobile. */
+.wtw-aoc { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(26px,3.4vw,54px); max-width: 760px; margin-left: auto; margin-right: auto; text-align: left; }
+@media (max-width: 760px) {
+  .wtw-aoc { grid-template-columns: 1fr; gap: clamp(32px,6vh,48px); max-width: 420px; text-align: center; }
+}
+
 /* Mobile only: the hero and the "shift in perspective" section each carry a
    full section padding, which stacked into an oversized empty band between
    them on phones. Trim roughly 40% of that gap while keeping editorial
