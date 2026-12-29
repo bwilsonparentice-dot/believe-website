@@ -121,12 +121,12 @@ export function WorkChapter({ ctx }: { ctx: Ctx }) {
         <div style={reveal}>
           <div style={{ ...label, marginBottom: 'clamp(22px,4vh,40px)' }}>A signature offering</div>
           <h3 style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(30px,4vw,56px)', lineHeight: 1.08, color: '#2b2723', maxWidth: '20ch', margin: '0 auto', ...balance }}>The Art of Collaboration</h3>
-          <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.5, color: 'rgba(110,84,44,0.96)', maxWidth: '36ch', margin: 'clamp(22px,3.6vh,38px) auto 0', ...balance }}>Three ways to create something neither brand could have imagined alone.</p>
+          <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(18px,2vw,25px)', lineHeight: 1.5, color: 'rgba(110,84,44,0.96)', maxWidth: '36ch', margin: 'clamp(22px,3.6vh,38px) auto 0', ...balance }}>Three ways to create something extraordinary together.</p>
           <div className="wtw-aoc" style={{ marginTop: 'clamp(42px,7vh,78px)' }}>
             {[
-              { w: 'Imagine.', d: 'Creative exploration that uncovers unexpected collaborations, original concepts and new possibilities for your brand.' },
-              { w: 'Connect.', d: 'Thoughtful partnership development that brings your brand together with the right people, places and opportunities.' },
-              { w: 'Create.', d: 'Creative direction and collaboration development that turn an extraordinary idea into something real.' },
+              { w: 'Imagine.', d: 'Discover unexpected collaborations, original concepts and new possibilities.' },
+              { w: 'Connect.', d: 'Bring your brand together with the right people, places and partners.' },
+              { w: 'Create.', d: 'Transform an extraordinary idea into something real.' },
             ].map((o) => (
               <div key={o.w}>
                 <h4 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(24px,2.6vw,34px)', lineHeight: 1.04, color: palette.navy, margin: 0 }}>{o.w}</h4>

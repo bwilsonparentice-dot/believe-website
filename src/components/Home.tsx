@@ -86,8 +86,8 @@ function TeamFace({ m, ctx, variant = 'default' }: { m: typeof CORE_TEAM[number]
 // single compelling sentence. No numbers, no category labels.
 const PILLARS = [
   { statement: 'Where your brand belongs.', line: 'Discover the places where your brand\u2019s differences will really matter.' },
-  { statement: 'Who your brand belongs beside.', line: 'Find unexpected brand partners who can introduce your business to entirely new possibilities.' },
-  { statement: 'What\u2019s possible together.', line: 'Imagine new products, experiences and opportunities that neither brand could create alone.' },
+  { statement: 'Who your brand belongs beside.', line: 'Discover unexpected partners who share your audience, values or imagination.' },
+  { statement: 'What\u2019s possible together.', line: 'Imagine new products, experiences and opportunities that bring those connections to life.' },
 ]
 
 // Illustrative collaboration possibilities — conceptual examples only, never a
@@ -95,8 +95,8 @@ const PILLARS = [
 // "Imagined possibilities" label above them. A few evocative lines, not a list.
 const POSSIBILITIES = [
   'A fashion collection with its own signature beverage.',
-  'A beauty ritual reimagined through a food collaboration.',
-  'Two unexpected brands creating a limited edition worth discovering.',
+  'A skincare brand and a tea maker creating a beautiful evening ritual.',
+  'An artisan chocolatier and a nut butter brand creating a limited-edition indulgence.',
 ]
 
 /**
@@ -160,9 +160,9 @@ export function Home({ ctx }: { ctx: Ctx }) {
           gold accent, then three clearly conceptual illustrative possibilities.
           Typography only: no cards, icons, imagery, service lists or CTA. ── */}
       <div style={{ background: palette.navyDeep, color: palette.linen }}>
-        <div style={{ maxWidth: 1000, margin: '0 auto', padding: 'clamp(74px,13vh,168px) 8vw', textAlign: 'center' }}>
+        <div style={{ maxWidth: 1140, margin: '0 auto', padding: 'clamp(74px,13vh,168px) 8vw', textAlign: 'center' }}>
           <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(21px,2.8vw,33px)', lineHeight: 1.34, color: 'rgba(250,244,234,0.9)', margin: '0 auto', maxWidth: '26ch', ...balance }}>The right collaboration doesn&rsquo;t simply introduce your brand to another audience.</p>
-          <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(34px,5.6vw,72px)', lineHeight: 1.08, color: palette.linen, margin: 'clamp(30px,5vh,54px) auto 0', maxWidth: '17ch', ...balance }}>It creates something <span style={{ fontStyle: 'italic', color: antiqueGold }}>neither brand</span> could have imagined alone.</p>
+          <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(34px,5.6vw,72px)', lineHeight: 1.08, color: palette.linen, margin: 'clamp(30px,5vh,54px) auto 0', maxWidth: '22ch', ...balance }}>It creates something <span style={{ fontStyle: 'italic', color: antiqueGold, whiteSpace: 'nowrap' }}>neither brand</span> could have imagined alone.</p>
 
           <div style={{ marginTop: 'clamp(54px,9vh,112px)' }}>
             <div aria-hidden="true" style={{ width: 54, height: 1, background: antiqueGold, opacity: 0.7, margin: '0 auto clamp(22px,3.6vh,34px)' }} />
@@ -193,7 +193,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
 
       {/* ── The founder · Beth's story, the team, the brands in our orbit ── */}
       <Section style={{ paddingBottom: 'clamp(56px,10vh,122px)' }}>
-        <div style={{ textAlign: 'left', width: 'min(1120px, calc(100vw - clamp(32px,6vw,110px)))', marginLeft: '50%', transform: 'translateX(-50%)' }}>
+        <div style={{ textAlign: 'left', width: 'min(1040px, calc(100vw - clamp(32px,6vw,110px)))', marginLeft: '50%', transform: 'translateX(-50%)' }}>
           <div aria-hidden="true" style={{ width: 56, height: 1, background: 'rgba(122,94,52,0.55)', margin: '0 0 clamp(26px,4.4vh,46px)' }} />
           <div className="home-letter">
             <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(30px,5vw,58px)', lineHeight: 1.05, letterSpacing: '-0.01em', color: palette.navy, margin: 0, maxWidth: '16ch', ...balance }}>I&rsquo;ve been in your shoes.</p>
