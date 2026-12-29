@@ -624,6 +624,21 @@ a:hover { color: #b08a4a; }
   .home-people__contrib { flex-wrap: wrap; justify-content: center; gap: clamp(20px,3.6vh,32px) clamp(16px,6vw,40px); }
 }
 
+/* ── Founder section · a two-column editorial composition: Beth's letter on the
+   left, the team on the right in the original 3 + 2 centered pyramid. Intimate
+   and balanced, no corporate grid. On mobile the grid collapses and the letter
+   stacks above the team. ── */
+.home-founder { display: grid; grid-template-columns: minmax(0,1.02fr) minmax(0,0.98fr); column-gap: clamp(36px,5vw,84px); align-items: center; }
+/* the team in a 3 + 2 centered pyramid (row break before the 4th face); on
+   phones the break collapses so faces keep their natural wrap. */
+.home-team { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px,2.4vh,26px) clamp(16px,2vw,30px); }
+.team-row-break { flex: 0 0 100%; width: 100%; height: 0; }
+@media (max-width: 860px) {
+  .home-founder { grid-template-columns: 1fr; row-gap: clamp(44px,7vh,68px); align-items: start; }
+  .home-founder__team { max-width: 460px; width: 100%; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 600px) { .team-row-break { display: none; } }
+
 /* 2027 evolution: the three strategic pillars (and the draft experiences) as a
    three-column editorial set, left-aligned, stacking to one column on phones. */
 .home-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(30px,4vw,64px); text-align: left; margin-top: clamp(40px,6vh,72px); }

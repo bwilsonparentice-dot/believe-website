@@ -102,7 +102,7 @@ const POSSIBILITIES = [
 /**
  * The Believe Studio homepage — a manifesto experienced inside the House. The
  * welcome, the hero, a point of view, the methodology, collaborations, beyond
- * the shelf, the women-led focus, Beth's letter and a quiet One Leaf reference.
+ * the shelf, the founder focus, Beth's letter and a quiet One Leaf reference.
  * Believe in the Yes and the final invitation follow at the App level.
  */
 export function Home({ ctx }: { ctx: Ctx }) {
@@ -120,7 +120,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
         <div style={eyebrow}>A House for Founders</div>
         <h1 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(36px,6.4vw,78px)', lineHeight: 1.03, color: palette.ink, margin: 'clamp(20px,3vh,34px) auto 0', maxWidth: '16ch', ...balance }}>Your brand doesn&rsquo;t belong everywhere.</h1>
         <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(21px,3vw,32px)', color: goldText, margin: '0.45em auto 0', ...balance }}>And that&rsquo;s a beautiful thing.</p>
-        <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(19px,2.3vw,27px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.92)', margin: 'clamp(30px,4.6vh,52px) auto 0', maxWidth: '34ch', ...balance }}>We help women-led brands grow through creative strategy, unexpected channels and meaningful collaborations.</p>
+        <p style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(19px,2.3vw,27px)', lineHeight: 1.5, color: 'rgba(43,39,35,0.92)', margin: 'clamp(30px,4.6vh,52px) auto 0', maxWidth: '34ch', ...balance }}>We help founders grow their brands through creative strategy, unexpected channels and meaningful collaborations.</p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '18px 26px', margin: 'clamp(34px,5vh,56px) auto 0' }}>
           <El as="button" onClick={ctx.openConversation} style={navyCta} hover={{ background: palette.navyDeep }}>Let&rsquo;s explore what&rsquo;s possible</El>
@@ -184,39 +184,52 @@ export function Home({ ctx }: { ctx: Ctx }) {
         <p style={{ fontFamily: sans, fontWeight: 400, fontSize: 12, letterSpacing: '0.04em', color: 'rgba(43,39,35,0.74)', margin: 'clamp(22px,3.2vh,32px) auto 0', maxWidth: '38ch', lineHeight: 1.7 }}>Our retail intelligence stays at the heart of this work.</p>
       </Section>
 
-      {/* ── For women who see things differently ── */}
+      {/* ── For founders who see things differently ── */}
       <Section style={{ paddingTop: 'clamp(44px,8vh,112px)', paddingBottom: 'clamp(44px,8vh,112px)' }}>
-        <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(32px,5.2vw,64px)', lineHeight: 1.05, color: palette.navy, margin: '0 auto', maxWidth: '16ch', ...balance }}>For women who see things differently.</h2>
+        <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(32px,5.2vw,64px)', lineHeight: 1.05, color: palette.navy, margin: '0 auto', maxWidth: '16ch', ...balance }}>For founders who see things differently.</h2>
         <p style={{ ...body, maxWidth: '40ch', margin: 'clamp(28px,4.4vh,48px) auto 0', ...pretty }}>We are drawn to founders who challenge conventions and imagine what does not yet exist.</p>
         <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.3vw,27px)', lineHeight: 1.45, color: 'rgba(43,39,35,0.9)', margin: 'clamp(26px,4vh,42px) auto 0', maxWidth: '34ch', ...balance }}>A house for founders who believe there is more to their brand&rsquo;s story.</p>
       </Section>
 
       {/* ── The founder · Beth's story, the team, the brands in our orbit ── */}
       <Section style={{ paddingBottom: 'clamp(56px,10vh,122px)' }}>
-        <div style={{ textAlign: 'left', width: 'min(1040px, calc(100vw - clamp(32px,6vw,110px)))', marginLeft: '50%', transform: 'translateX(-50%)' }}>
-          <div aria-hidden="true" style={{ width: 56, height: 1, background: 'rgba(122,94,52,0.55)', margin: '0 0 clamp(26px,4.4vh,46px)' }} />
-          <div className="home-letter">
-            <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(30px,5vw,58px)', lineHeight: 1.05, letterSpacing: '-0.01em', color: palette.navy, margin: 0, maxWidth: '16ch', ...balance }}>I&rsquo;ve been in your shoes.</p>
-            <div className="home-letter__body" style={{ marginTop: 'clamp(26px,4vh,44px)' }}>
-              {[
-                'I started Sipp in my kitchen and grew it into a national beverage brand. I know what it takes to turn an idea into a business.',
-                'The most meaningful opportunities, I have found, appear when we look beyond the obvious. Believe Studio exists to help founders find them.',
-                'Because sometimes, all it takes is someone who sees what could be.',
-              ].map((t, i) => (
-                <p key={i} style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(18px,2.05vw,24px)', lineHeight: 1.56, color: 'rgba(43,39,35,0.9)', margin: i === 0 ? 0 : 'clamp(16px,2.4vh,22px) 0 0', maxWidth: '48ch', ...pretty }}>{t}</p>
-              ))}
-              <p style={{ fontFamily: sans, fontWeight: 400, fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: goldLabel, margin: 'clamp(24px,3.6vh,32px) 0 0' }}>Beth Wilson-Parentice, Founder</p>
+        {/* Two-column editorial composition: Beth's letter on the left, the team
+            in the original 3 + 2 centered pyramid on the right. On mobile the grid
+            collapses and the letter stacks above the team. The block aligns to the
+            page's 1040 column. */}
+        <div className="home-founder" style={{ width: 'min(1040px, calc(100vw - clamp(32px,6vw,110px)))', marginLeft: '50%', transform: 'translateX(-50%)' }}>
+          <div className="home-founder__letter" style={{ textAlign: 'left' }}>
+            <div aria-hidden="true" style={{ width: 56, height: 1, background: 'rgba(122,94,52,0.55)', margin: '0 0 clamp(26px,4.4vh,46px)' }} />
+            <div className="home-letter">
+              <p style={{ fontFamily: serif, fontWeight: 500, fontSize: 'clamp(30px,5vw,58px)', lineHeight: 1.05, letterSpacing: '-0.01em', color: palette.navy, margin: 0, maxWidth: '16ch', ...balance }}>I&rsquo;ve been in your shoes.</p>
+              <div className="home-letter__body" style={{ marginTop: 'clamp(26px,4vh,44px)' }}>
+                {[
+                  'I started Sipp in my kitchen and grew it into a national beverage brand. I know what it takes to turn an idea into a business.',
+                  'The most meaningful opportunities, I have found, appear when we look beyond the obvious. Believe Studio exists to help founders find them.',
+                  'Because sometimes, all it takes is someone who sees what could be.',
+                ].map((t, i) => (
+                  <p key={i} style={{ fontFamily: serif, fontWeight: 400, fontSize: 'clamp(18px,2.05vw,24px)', lineHeight: 1.56, color: 'rgba(43,39,35,0.9)', margin: i === 0 ? 0 : 'clamp(16px,2.4vh,22px) 0 0', maxWidth: '48ch', ...pretty }}>{t}</p>
+                ))}
+                <p style={{ fontFamily: sans, fontWeight: 400, fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: goldLabel, margin: 'clamp(24px,3.6vh,32px) 0 0' }}>Beth Wilson-Parentice, Founder</p>
+              </div>
             </div>
+
           </div>
 
-          {/* the team as a restrained index of equally sized portraits */}
-          <div aria-hidden="true" className="home-people__rule" />
-          <div className="home-people__contrib">
-            {CORE_TEAM.map((m, i) => (
-              <TeamFace key={i} m={m} ctx={ctx} variant="index" />
-            ))}
+          {/* the team in the original 3 + 2 centered pyramid */}
+          <div className="home-founder__team">
+            <div className="home-team">
+              {CORE_TEAM.map((m, i) => (
+                <React.Fragment key={i}>
+                  {i === 3 && <div className="team-row-break" aria-hidden="true" />}
+                  <TeamFace m={m} ctx={ctx} variant="index" />
+                </React.Fragment>
+              ))}
+            </div>
+            <div style={{ textAlign: 'center', marginTop: 'clamp(30px,5vh,52px)' }}>
+              <El as="button" onClick={ctx.openPeople} style={ghost} hover={{ color: palette.ink, borderColor: 'rgba(43,39,35,0.8)' }}>Meet the people of Believe Studio &rarr;</El>
+            </div>
           </div>
-          <El as="button" onClick={ctx.openPeople} style={{ ...ghost, marginTop: 'clamp(40px,6vh,64px)' }} hover={{ color: palette.ink, borderColor: 'rgba(43,39,35,0.8)' }}>Meet the people of Believe Studio &rarr;</El>
         </div>
 
         {/* Good Company — the brands in our orbit. */}
